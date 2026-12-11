@@ -1,0 +1,61 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-8.4.2, pluggy-1.7.0
+rootdir: C:\Users\User\Documents\Lab13_Automate_test
+configfile: pyproject.toml
+collected 67 items
+
+tests_ai2\test_calc.py ................................................. [ 73%]
+...........F......                                                       [100%]
+
+================================== FAILURES ===================================
+______ test_total_score_rejects_each_component_outside_its_range[lab-41] ______
+
+invalid_field = 'lab', invalid_value = 41
+
+    @pytest.mark.parametrize(
+        ("invalid_field", "invalid_value"),
+        [
+            # Attendance: one step below and above its specified range.
+            ("att", -1),
+            ("att", 11),
+            # Lab: one step below and above its specified range (0–40).
+            ("lab", -1),
+            ("lab", 41),
+            # Quiz 1: one step below and above its specified range.
+            ("quiz1", -1),
+            ("quiz1", 11),
+            # Quiz 2: one step below and above its specified range.
+            ("quiz2", -1),
+            ("quiz2", 11),
+            # Exam: one step below and above its specified range.
+            ("exam", -1),
+            ("exam", 31),
+        ],
+    )
+    def test_total_score_rejects_each_component_outside_its_range(
+        invalid_field, invalid_value
+    ):
+        # Keep the other four components valid for every individual invalid case.
+        parts = {"att": 5, "lab": 20, "quiz1": 5, "quiz2": 5, "exam": 15}
+        parts[invalid_field] = invalid_value
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2\test_calc.py:170: Failed
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.13.7-final-0 _______________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      0     30      0   100%
+-----------------------------------------------------
+TOTAL        39      0     30      0   100%
+Coverage JSON written to file results/cov-ai2-before.json
+=========================== short test summary info ===========================
+FAILED tests_ai2/test_calc.py::test_total_score_rejects_each_component_outside_its_range[lab-41]
+======================== 1 failed, 66 passed in 0.31s =========================
+Exception ignored in: <function Console.__del__ at 0x000001AFA95FCE00>
+Traceback (most recent call last):
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\site-packages\pyreadline3\console\console.py", line 254, in __del__
+OSError: [WinError -1073741816] Windows Error 0xc0000008

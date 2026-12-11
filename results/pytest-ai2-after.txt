@@ -1,0 +1,21 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-8.4.2, pluggy-1.7.0
+rootdir: C:\Users\User\Documents\Lab13_Automate_test
+configfile: pyproject.toml
+collected 68 items
+
+tests_ai2\test_calc.py ................................................. [ 72%]
+...........x.......                                                      [100%]
+
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.13.7-final-0 _______________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      0     30      0   100%
+-----------------------------------------------------
+TOTAL        39      0     30      0   100%
+Coverage JSON written to file results/cov-ai2-after.json
+=========================== short test summary info ===========================
+XFAIL tests_ai2/test_calc.py::test_total_score_rejects_each_component_outside_its_range[lab-41] - lab=41 exceeds 0-40; expected ValueError, but no exception was raised.
+======================== 67 passed, 1 xfailed in 0.45s ========================

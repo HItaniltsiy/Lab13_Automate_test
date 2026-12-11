@@ -1,0 +1,22 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-8.4.2, pluggy-1.7.0
+rootdir: C:\Users\User\Documents\Lab13_Automate_test
+configfile: pyproject.toml
+collected 84 items
+
+tests_ai1\test_calc.py ................................................. [ 58%]
+........................x......x...                                      [100%]
+
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.13.7-final-0 _______________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      0     30      0   100%
+-----------------------------------------------------
+TOTAL        39      0     30      0   100%
+Coverage JSON written to file results/cov-ai1-after.json
+=========================== short test summary info ===========================
+XFAIL tests_ai1/test_calc.py::test_total_score_rejects_single_field_one_step_outside_its_range[lab-41] - total_score(5, 41, 5, 5, 15): spec says lab is 0-40 -> expected ValueError, actual returns 71 (code checks lab > 50)
+XFAIL tests_ai1/test_calc.py::test_total_score_rejects_lab_score_at_fifty_far_above_its_limit - total_score(5, 50, 5, 5, 15): spec says lab is 0-40 -> expected ValueError, actual returns 80 (code accepts lab up to 50)
+======================== 82 passed, 2 xfailed in 0.65s ========================
