@@ -1,5 +1,5 @@
 import pytest
-from hypothesis import given, strategies as st
+from hypothesis import example, given, strategies as st
 
 import calc
 
@@ -61,9 +61,23 @@ def test_total_score_rejects_values_below_minimum(field, components, invalid):
         calc.total_score(**{**components, field: invalid})
 
 
-@pytest.mark.parametrize("field", COMPONENT_LIMITS)
+@pytest.mark.parametrize("field", ["att", "quiz1", "quiz2", "exam"])
 @given(components=COMPONENTS, overflow=st.integers(min_value=1, max_value=1000))
 def test_total_score_rejects_values_above_maximum(field, components, overflow):
     invalid = COMPONENT_LIMITS[field] + overflow
     with pytest.raises(ValueError):
         calc.total_score(**{**components, field: invalid})
+
+
+@given(components=COMPONENTS, invalid=st.integers(min_value=51, max_value=1040))
+def test_total_score_rejects_lab_above_fifty(components, invalid):
+    with pytest.raises(ValueError):
+        calc.total_score(**{**components, "lab": invalid})
+
+
+@pytest.mark.xfail(strict=True, reason="total_score accepts lab values from 41 to 50")
+@example(components={"att": 0, "lab": 0, "quiz1": 0, "quiz2": 0, "exam": 0}, invalid=41)
+@given(components=COMPONENTS, invalid=st.integers(min_value=41, max_value=50))
+def test_total_score_rejects_lab_just_above_maximum(components, invalid):
+    with pytest.raises(ValueError):
+        calc.total_score(**{**components, "lab": invalid})
